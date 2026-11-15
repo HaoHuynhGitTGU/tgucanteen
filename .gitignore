@@ -1,0 +1,25 @@
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+.vs/
+*.suo
+*.user
+
+# File tạm của Word / Excel
+~$*
+*.tmp
+
+# Sao lưu CSDL và log (không đưa dữ liệu thật lên git)
+*.bak
+*.mdf
+*.ldf
+*.log
+
+# Biến môi trường, thông tin nhạy cảm
+.env
+*.pem
