@@ -44,6 +44,7 @@ th{background:var(--bg);color:var(--pr)}tbody tr:nth-child(even){background:#ffb
 .dish .e{font-size:40px}.dish .pr{color:var(--pr);font-weight:700}
 .m.u{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}.bb{background:linear-gradient(90deg,var(--ac),var(--g2))}
 </style></head><body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <div id="app"></div><div id="ov"><div id="md"></div></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -92,7 +93,7 @@ function go(v){view=v;q='';show()}
 function show(){
 $('#nav').innerHTML=MENU[me.role].map(([k,l])=>`<button class="tab${k==view?' on':''}" onclick="go('${k}')">${l}</button>`).join('');
 const m=$('#main');
-if(M[view]){const d=M[view];m.innerHTML=`${view=='HoaDon'&&me.role=='KH'?menuH():''}<div class="card"><div class="bar"><h2>${{SanPham:'🍱',LoaiSP:'🏷️',HoaDon:'🧾',ThanhToan:'💳',KhachHang:'👥',NhanVien:'👨‍🍳',BangLuong:'💰',ThoaThuanLuong:'🤝',PhanHoi:'💬',NGUOIDUNG:'🔐'}[view]||'📋'} ${view=='HoaDon'&&me.role=='KH'?'Hóa đơn của tôi':d.t}</h2>${d.s?`<input placeholder="Tìm kiếm..." oninput="q=this.value;$('#tb').innerHTML=tbody('${view}')">`:''}<button class="btn p" onclick="edit('${view}')">+ Thêm</button></div><div class="w"><table><thead><tr>${vis(d).map(f=>`<th>${f.l}</th>`).join('')}<th></th></tr></thead><tbody id="tb">${tbody(view)}</tbody></table></div></div>`}
+if(M[view]){const d=M[view];m.innerHTML=`${view=='HoaDon'&&me.role=='KH'?menuH():''}<div class="card"><div class="bar"><h2>${{SanPham:'🍱',LoaiSP:'🏷️',HoaDon:'🧾',ThanhToan:'💳',KhachHang:'👥',NhanVien:'👨‍🍳',BangLuong:'💰',ThoaThuanLuong:'🤝',PhanHoi:'💬',NGUOIDUNG:'🔐'}[view]||'📋'} ${view=='HoaDon'&&me.role=='KH'?'Hóa đơn của tôi':d.t}</h2>${d.s?`<input placeholder="Tìm kiếm..." oninput="q=this.value;$('#tb').innerHTML=tbody('${view}')">`:''}<button class="btn" onclick="xl('${view}')">📥 Xuất Excel</button><button class="btn p" onclick="edit('${view}')">+ Thêm</button></div><div class="w"><table><thead><tr>${vis(d).map(f=>`<th>${f.l}</th>`).join('')}<th></th></tr></thead><tbody id="tb">${tbody(view)}</tbody></table></div></div>`}
 else if(view=='rev')revH();else if(view=='chat')chatH();else if(view=='pw')pwH();}
 function modal(h){$('#md').innerHTML=h;$('#ov').style.display='flex'}
 const closeM=()=>$('#ov').style.display='none';
@@ -122,7 +123,7 @@ modal(`<h3>Xác nhận xóa</h3><p>Bạn chắc chắn muốn xóa ${esc(id)}?</
 function doDel(n,id){const m=M[n];DB[n]=DB[n].filter(x=>x[m.pk]!=id);save();closeM();toast('Xóa thành công');show()}
 function inv(id){const t=DB.ThanhToan.find(x=>x.MaThanhToan==id),h=DB.HoaDon.find(x=>x.MaHD==t.MaHD),p=DB.SanPham.find(x=>x.MaSP==h.MaSP)||{},k=DB.KhachHang.find(x=>x.MaKH==h.MaKH)||{},e=DB.NhanVien.find(x=>x.MaNV==h.MaNV)||{};
 modal(`<h3>Hóa đơn ${esc(h.MaHD)}</h3><p>Phiếu: ${t.MaThanhToan} · ${t.NgayLapPhieu}<br>Khách: ${esc(k.HoTen)}<br>Nhân viên: ${esc(e.HoTen)}</p><table><tr><td>${esc(p.TenSP)}</td><td>${h.SoLuong} × ${money(p.GiaBan)}</td></tr><tr><th>Tổng</th><th>${money(t.ThanhTien)}</th></tr></table><div class="row"><button class="btn" onclick="closeM()">Đóng</button></div>`)}
-function revH(){$('#main').innerHTML=`<div class="card"><div class="bar"><h2>📊 Doanh thu</h2><input type="date" id="d1" value="2024-01-01"><input type="date" id="d2" value="${today()}"><button class="btn p" onclick="calcRev()">Tìm</button><button class="btn" onclick="csv()">Xuất CSV</button></div><div id="rv"></div></div>`;calcRev()}
+function revH(){$('#main').innerHTML=`<div class="card"><div class="bar"><h2>📊 Doanh thu</h2><input type="date" id="d1" value="2024-01-01"><input type="date" id="d2" value="${today()}"><button class="btn p" onclick="calcRev()">Tìm</button><button class="btn" onclick="xlRev()">📥 Xuất Excel</button><button class="btn" onclick="csv()">Sao chép CSV</button></div><div id="rv"></div></div>`;calcRev()}
 let lastCSV='';
 function calcRev(){const a=$('#d1').value,b=$('#d2').value,by={};let tot=0;
 DB.ThanhToan.filter(t=>t.NgayLapPhieu>=a&&t.NgayLapPhieu<=b).forEach(t=>{by[t.NgayLapPhieu]=(by[t.NgayLapPhieu]||0)+t.ThanhTien;tot+=t.ThanhTien});
@@ -130,6 +131,9 @@ const ds=Object.keys(by).sort(),mx=Math.max(1,...Object.values(by));
 lastCSV='Ngay,DoanhThu\n'+ds.map(d=>d+','+by[d]).join('\n')+'\nTong,'+tot;
 $('#rv').innerHTML=ds.length?`<p>Tổng doanh thu: <b>${money(tot)}</b></p><div class="w"><table>${ds.map(d=>`<tr><td>${d}</td><td>${money(by[d])}</td><td style="width:50%"><div class="bb" style="width:${by[d]/mx*100}%"></div></td></tr>`).join('')}</table></div>`:'<p>Không có doanh thu trong mốc thời gian đã chọn.</p>'}
 function csv(){modal(`<h3>Xuất CSV</h3><p style="color:var(--mu)">Sao chép nội dung dưới đây và dán vào Excel hoặc file .csv.</p><textarea rows="8" readonly onfocus="this.select()">${esc(lastCSV)}</textarea><div class="row"><button class="btn" onclick="closeM()">Đóng</button></div>`)}
+function dl(rows,name){if(!window.XLSX)return toast('Chưa tải được thư viện Excel (cần Internet)',1);try{const ws=XLSX.utils.json_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,name.slice(0,30));XLSX.writeFile(wb,name.replace(/\s+/g,'_')+'_'+today()+'.xlsx');toast('Đã xuất file Excel')}catch(e){toast('Không xuất được file Excel',1)}}
+function xl(n){const m=M[n],fs=vis(m);dl(rowsOf(n).map(r=>Object.fromEntries(fs.map(f=>[f.l,f.src?lab(f,r):r[f.k]]))),m.t)}
+function xlRev(){const a=$('#d1').value,b=$('#d2').value,by={};DB.ThanhToan.filter(t=>t.NgayLapPhieu>=a&&t.NgayLapPhieu<=b).forEach(t=>by[t.NgayLapPhieu]=(by[t.NgayLapPhieu]||0)+t.ThanhTien);const rows=Object.keys(by).sort().map(d=>({'Ngày':d,'Doanh thu':by[d]}));rows.push({'Ngày':'Tổng','Doanh thu':Object.values(by).reduce((s,x)=>s+x,0)});dl(rows,'Doanh thu')}
 function pwH(){$('#main').innerHTML=`<div class="card" style="max-width:380px"><h2 style="margin-top:0">🔑 Đổi mật khẩu</h2><label>Mật khẩu hiện tại</label><input id="p0" type="password" maxlength="20"><label>Mật khẩu mới</label><input id="p1" type="password" maxlength="20"><div class="row"><button class="btn p" onclick="chPw()">Cập nhật</button></div></div>`}
 function chPw(){const u=DB.NGUOIDUNG.find(x=>x.idnguoidung==me.id);if(u.matkhau!=$('#p0').value)return toast('Mật khẩu hiện tại không đúng',1);const n=$('#p1').value;if(!n)return toast('Nhập mật khẩu mới',1);u.matkhau=n;save();toast('Đổi mật khẩu thành công');pwH()}
 const NAV=[['loai san pham','LoaiSP'],['san pham','SanPham'],['mua vat pham','HoaDon'],['hoa don','HoaDon'],['thanh toan','ThanhToan'],['doanh thu','rev'],['khach hang','KhachHang'],['nhan vien','NhanVien'],['phan hoi','PhanHoi'],['thoa thuan','ThoaThuanLuong'],['bang luong','BangLuong'],['tai khoan','NGUOIDUNG']];
