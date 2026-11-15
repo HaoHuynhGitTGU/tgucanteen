@@ -3,7 +3,7 @@
 Đồ án chuyên ngành: **Xây dựng phần mềm quản lý căn tin**
 Trường Đại học Tiền Giang – Khoa Kỹ thuật Công nghệ
 Sinh viên: Nguyễn Minh Chiến – DH CNTT 22A · GVHD: Trần Thị Diễm Trang
-
+           Huỳnh Thế Hào - DH CNTT 21B
 Bản web (HTML/CSS/JavaScript) chuyển từ ứng dụng C# trong báo cáo đồ án, giữ nguyên các chức năng và cấu trúc cơ sở dữ liệu.
 
 ## Chạy thử
