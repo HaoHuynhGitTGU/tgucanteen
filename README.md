@@ -1,9 +1,9 @@
 # 🍜 Phần mềm quản lý căn tin (bản web)
 
-Đồ án chuyên ngành: **Xây dựng phần mềm quản lý căn tin**
-Trường Đại học Tiền Giang – Khoa Kỹ thuật Công nghệ
-Sinh viên: Nguyễn Minh Chiến – DH CNTT 22A · GVHD: Trần Thị Diễm Trang
-           Huỳnh Thế Hào - DH CNTT 21B
+Đồ án cuối kỳ – học phần Phương pháp phát triển phần mềm: **Xây dựng phần mềm quản lý căn tin**
+Trường Đại học Tiền Giang – Khoa Công nghệ thông tin
+Nhóm sinh viên: Nguyễn Minh Chiến (022101039, CNTT 22A), Huỳnh Thế Hào (021101089, CNTT 21B) · Giảng viên: ThS. Võ Văn Ráo
+
 Bản web (HTML/CSS/JavaScript) chuyển từ ứng dụng C# trong báo cáo đồ án, giữ nguyên các chức năng và cấu trúc cơ sở dữ liệu.
 
 ## Chạy thử
@@ -63,13 +63,39 @@ console.table(JSON.parse(localStorage.getItem('cantin_db')).NhanVien)
 ## Cấu trúc thư mục
 
 ```
-index.html            Giao diện và xử lý của toàn bộ ứng dụng
-database/QuanLyCanTin_full.sql  Script SQL Server đầy đủ
-database/DEANCN1.sql           Script gốc của đồ án
-database/DEANCN1.db            CSDL SQLite có sẵn dữ liệu
-docs/                 Báo cáo đồ án (tùy chọn)
+index.html                       Giao diện và xử lý của toàn bộ ứng dụng
+database/QuanLyCanTin_full.sql   Script SQL Server đầy đủ
+database/DEANCN1.sql             Script gốc của đồ án
+database/DEANCN1.db              CSDL SQLite có sẵn dữ liệu
+tests/                           Kiểm thử tự động (run-tests.js, ket-qua-kiem-thu.json)
+docs/                            Báo cáo đồ án; docs/images: ảnh giao diện và sơ đồ
 README.md
+.gitignore
 ```
+
+## Kiểm thử
+
+Có 49 test case (47 chạy tự động, 2 ca xuất Excel kiểm thử thủ công). Chạy tự động:
+
+```bash
+cd tests
+npm install
+npm test
+```
+
+Kết quả chi tiết lưu ở `tests/ket-qua-kiem-thu.json`.
+
+## Ảnh minh họa
+
+| Đăng nhập | Thực đơn (khách hàng) |
+|---|---|
+| ![Đăng nhập](docs/images/01_dang_nhap.jpg) | ![Thực đơn](docs/images/03_khach_thuc_don_hoa_don.jpg) |
+
+| Doanh thu | Chatbox AI |
+|---|---|
+| ![Doanh thu](docs/images/21_doanh_thu.jpg) | ![Chatbox](docs/images/06_chatbox.jpg) |
+
+Các sơ đồ (hoạt động, lớp, tuần tự, trạng thái, kiến trúc) nằm trong `docs/images/so-do-*.png`.
 
 ## Hạn chế và hướng phát triển
 

@@ -1,0 +1,492 @@
+[
+ {
+  "id": "TC-01",
+  "req": "FR-01 / UC-01",
+  "name": "Đăng ký tài khoản hợp lệ",
+  "pre": "Chưa đăng nhập",
+  "steps": "Chọn Đăng ký mới; nhập họ tên \"Nguyễn Test\", username \"svtest\", mật khẩu \"123456\"; bấm Đăng ký",
+  "exp": "Tạo tài khoản và hồ sơ khách hàng mới; báo đăng ký thành công",
+  "actual": "Thông báo: \"Đăng ký thành công, hãy đăng nhập\"; tạo tài khoản KH007, khách hàng \"Nguyễn Test\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-02",
+  "req": "FR-01 / UC-01",
+  "name": "Đăng ký trùng username (khác hoa/thường)",
+  "pre": "Đã có tài khoản svtest",
+  "steps": "Đăng ký với username \"SVTEST\"",
+  "exp": "Báo username đã tồn tại, không tạo thêm",
+  "actual": "Thông báo: \"Username đã tồn tại\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-03",
+  "req": "FR-01 / UC-01",
+  "name": "Đăng ký thiếu mật khẩu",
+  "pre": "Chưa đăng nhập",
+  "steps": "Nhập username, để trống mật khẩu, bấm Đăng ký",
+  "exp": "Báo nhập đủ thông tin",
+  "actual": "Thông báo: \"Nhập đủ username và mật khẩu\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-04",
+  "req": "FR-02 / UC-34",
+  "name": "Đăng nhập quản lý đúng tài khoản",
+  "pre": "Màn hình đăng nhập",
+  "steps": "Nhập admin / Admin@123; bấm Đăng nhập",
+  "exp": "Vào hệ thống với vai trò Quản lý",
+  "actual": "Vai trò: QL; menu 13 mục",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-05",
+  "req": "FR-02 / UC-34",
+  "name": "Đăng nhập không phân biệt hoa/thường ở username",
+  "pre": "Màn hình đăng nhập",
+  "steps": "Nhập \"Admin\" / Admin@123",
+  "exp": "Đăng nhập thành công",
+  "actual": "Đăng nhập thành công",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-06",
+  "req": "FR-02 / UC-34",
+  "name": "Đăng nhập sai mật khẩu",
+  "pre": "Màn hình đăng nhập",
+  "steps": "Nhập admin / sai; bấm Đăng nhập",
+  "exp": "Báo sai tài khoản hoặc mật khẩu, không vào hệ thống",
+  "actual": "Thông báo: \"Sai tài khoản hoặc mật khẩu\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-07",
+  "req": "FR-02",
+  "name": "Phân quyền: khách hàng chỉ thấy chức năng của khách",
+  "pre": "Đăng nhập khach / Khach@123",
+  "steps": "Quan sát thanh menu",
+  "exp": "Chỉ có Mua vật phẩm, Gửi phản hồi, Chatbox AI, Đổi mật khẩu",
+  "actual": "Menu: 🛒 Mua vật phẩm, 💬 Gửi phản hồi, 🤖 Chatbox AI, 🔑 Đổi mật khẩu",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-08",
+  "req": "FR-03 / UC-02",
+  "name": "Đổi mật khẩu đúng",
+  "pre": "Đã đăng nhập khach",
+  "steps": "Vào Đổi mật khẩu; nhập mật khẩu cũ đúng và mật khẩu mới; bấm Cập nhật",
+  "exp": "Mật khẩu được cập nhật",
+  "actual": "Thông báo: \"Đổi mật khẩu thành công\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-09",
+  "req": "FR-03 / UC-02",
+  "name": "Đổi mật khẩu sai mật khẩu hiện tại",
+  "pre": "Đã đăng nhập khach",
+  "steps": "Nhập mật khẩu cũ sai; bấm Cập nhật",
+  "exp": "Báo mật khẩu hiện tại không đúng",
+  "actual": "Thông báo: \"Mật khẩu hiện tại không đúng\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-10",
+  "req": "FR-04 / UC-03",
+  "name": "Khách thêm hóa đơn mua hàng",
+  "pre": "Đăng nhập khach",
+  "steps": "Vào Mua vật phẩm; chọn Cà phê sữa, số lượng 3; bấm Ghi",
+  "exp": "Tạo hóa đơn gắn với khách, thành tiền 45.000 đ",
+  "actual": "Hóa đơn HD004, khách KH006, thành tiền 45.000 đ",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-11",
+  "req": "FR-04 / UC-03",
+  "name": "Số lượng bằng 0",
+  "pre": "Đăng nhập khach",
+  "steps": "Chọn sản phẩm, số lượng 0; bấm Ghi",
+  "exp": "Báo giá trị không hợp lệ, không lưu",
+  "actual": "Thông báo: \"Giá trị Số lượng không hợp lệ (số nguyên ≥ 1)\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-12",
+  "req": "FR-04 / UC-03",
+  "name": "Số lượng là số lẻ",
+  "pre": "Đăng nhập khach",
+  "steps": "Chọn sản phẩm, số lượng 1,5; bấm Ghi",
+  "exp": "Báo giá trị không hợp lệ, không lưu",
+  "actual": "Thông báo: \"Giá trị Số lượng không hợp lệ (số nguyên ≥ 1)\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-13",
+  "req": "FR-04 / UC-05",
+  "name": "Sửa hóa đơn chưa thanh toán",
+  "pre": "Có hóa đơn vừa tạo (TC-10)",
+  "steps": "Bấm Sửa hóa đơn; đổi số lượng thành 2; bấm Ghi",
+  "exp": "Thành tiền tính lại 30.000 đ",
+  "actual": "Số lượng 2, thành tiền 30.000 đ",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-14",
+  "req": "FR-04",
+  "name": "Khách chỉ thấy hóa đơn của mình",
+  "pre": "Đăng nhập khach",
+  "steps": "Mở Mua vật phẩm, xem danh sách",
+  "exp": "Chỉ hiện hóa đơn có mã khách của mình",
+  "actual": "Danh sách: HD003:KH006, HD004:KH006",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-15",
+  "req": "FR-04 / UC-04",
+  "name": "Xóa hóa đơn chưa thanh toán",
+  "pre": "Có hóa đơn chưa thanh toán",
+  "steps": "Bấm Xóa; xác nhận",
+  "exp": "Hóa đơn bị xóa khỏi danh sách",
+  "actual": "Có hộp xác nhận; số hóa đơn 4 → 3",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-16",
+  "req": "FR-05 / UC-06",
+  "name": "Khách gửi phản hồi",
+  "pre": "Đăng nhập khach",
+  "steps": "Vào Gửi phản hồi; nhập nội dung; bấm Ghi",
+  "exp": "Phản hồi được lưu kèm mã khách và ngày",
+  "actual": "Phản hồi PH007, khách KH006, ngày 2026-12-17",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-17",
+  "req": "FR-05 / UC-06",
+  "name": "Gửi phản hồi để trống nội dung",
+  "pre": "Đăng nhập khach",
+  "steps": "Để trống nội dung; bấm Ghi",
+  "exp": "Báo vui lòng nhập nội dung",
+  "actual": "Thông báo: \"Vui lòng nhập Nội dung\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-18",
+  "req": "FR-06 / UC-15",
+  "name": "Thêm loại sản phẩm",
+  "pre": "Đăng nhập admin",
+  "steps": "Loại SP → Thêm; nhập \"Món tráng miệng\"; Ghi",
+  "exp": "Loại mới được tạo với mã tự động",
+  "actual": "Mã mới: LSP006; thông báo: \"Thêm thành công\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-19",
+  "req": "FR-06 / UC-15",
+  "name": "Thêm loại sản phẩm bị trùng tên",
+  "pre": "Đã có \"Món tráng miệng\"",
+  "steps": "Thêm loại \"món tráng miệng\"",
+  "exp": "Báo đã tồn tại, không thêm",
+  "actual": "Thông báo: \"Đã tồn tại, vui lòng nhập lại\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-20",
+  "req": "FR-07 / UC-18",
+  "name": "Thêm sản phẩm",
+  "pre": "Đăng nhập admin",
+  "steps": "Sản phẩm → Thêm; nhập Chè, loại Món tráng miệng, giá 12000; Ghi",
+  "exp": "Sản phẩm mới được lưu",
+  "actual": "Mã mới: SP009; giá 12.000 đ",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-21",
+  "req": "FR-07 / UC-18",
+  "name": "Thêm sản phẩm trùng tên",
+  "pre": "Đã có sản phẩm \"Chè\"",
+  "steps": "Thêm sản phẩm tên \"chè\"",
+  "exp": "Báo đã tồn tại, không thêm",
+  "actual": "Thông báo: \"Đã tồn tại, vui lòng nhập lại\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-22",
+  "req": "FR-07 / UC-18",
+  "name": "Thêm sản phẩm giá âm",
+  "pre": "Đăng nhập admin",
+  "steps": "Nhập giá -5; Ghi",
+  "exp": "Báo giá trị không hợp lệ",
+  "actual": "Thông báo: \"Giá trị Giá bán không hợp lệ (số nguyên ≥ 1)\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-23",
+  "req": "FR-07 / UC-21",
+  "name": "Tìm sản phẩm không dấu",
+  "pre": "Đăng nhập admin",
+  "steps": "Ô tìm kiếm nhập \"ca phe\"",
+  "exp": "Hiển thị sản phẩm \"Cà phê sữa\"",
+  "actual": "Kết quả có \"Cà phê sữa\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-24",
+  "req": "FR-09 / UC-09",
+  "name": "Thêm nhân viên",
+  "pre": "Đăng nhập admin",
+  "steps": "Nhân viên → Thêm; nhập Võ Văn F, 0911111111, TG; Ghi",
+  "exp": "Nhân viên được lưu với mã tự động",
+  "actual": "Mã mới: NV006",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-25",
+  "req": "FR-09 / UC-09",
+  "name": "Thêm nhân viên trùng số điện thoại",
+  "pre": "Đã có SĐT 0911111111",
+  "steps": "Thêm nhân viên khác với cùng SĐT",
+  "exp": "Báo đã tồn tại, không thêm",
+  "actual": "Thông báo: \"Đã tồn tại, vui lòng nhập lại\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-26",
+  "req": "FR-09 / UC-09",
+  "name": "Thêm nhân viên với SĐT sai định dạng",
+  "pre": "Đăng nhập admin",
+  "steps": "Nhập SĐT \"abc\"; Ghi",
+  "exp": "Báo SĐT không hợp lệ",
+  "actual": "Thông báo: \"SĐT không hợp lệ (10-11 chữ số, bắt đầu bằng 0)\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-27",
+  "req": "FR-08 / UC-25",
+  "name": "Thêm khách hàng trùng số điện thoại",
+  "pre": "Đã có khách SĐT 0987123456",
+  "steps": "Thêm khách hàng với SĐT 0987123456",
+  "exp": "Báo đã tồn tại, không thêm",
+  "actual": "Thông báo: \"Đã tồn tại, vui lòng nhập lại\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-28",
+  "req": "FR-10 / UC-22",
+  "name": "Thêm thỏa thuận lương",
+  "pre": "Có nhân viên chưa có thỏa thuận",
+  "steps": "Thỏa thuận lương → Thêm; chọn nhân viên mới; lương 5.000.000, thưởng 100.000, phụ cấp 100.000",
+  "exp": "Thỏa thuận được lưu",
+  "actual": "Đã lưu cho NV006",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-29",
+  "req": "FR-10 / UC-22",
+  "name": "Thêm thỏa thuận lương cho nhân viên đã có",
+  "pre": "Đã có thỏa thuận của nhân viên",
+  "steps": "Thêm thỏa thuận lần 2 cho cùng nhân viên",
+  "exp": "Báo đã tồn tại",
+  "actual": "Thông báo: \"Đã tồn tại, vui lòng nhập lại\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-30",
+  "req": "FR-11 / UC-12",
+  "name": "Bảng lương đủ 25 ngày công trở lên",
+  "pre": "Nhân viên đã có thỏa thuận lương",
+  "steps": "Bảng lương → Thêm; chọn nhân viên, số ngày làm 26, để trống các khoản lương",
+  "exp": "Tự lấy từ thỏa thuận; tổng = lương + thưởng + phụ cấp = 5.200.000 đ",
+  "actual": "Tổng lương 5.200.000 đ",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-31",
+  "req": "FR-11 / UC-12",
+  "name": "Bảng lương dưới 25 ngày công",
+  "pre": "Nhân viên đã có thỏa thuận lương",
+  "steps": "Thêm bảng lương với số ngày làm 20",
+  "exp": "Chỉ nhận lương cơ bản 5.000.000 đ",
+  "actual": "Tổng lương 5.000.000 đ",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-32",
+  "req": "FR-11 / UC-12",
+  "name": "Bảng lương số ngày làm vượt 31",
+  "pre": "Đăng nhập admin",
+  "steps": "Nhập số ngày làm 99; Ghi",
+  "exp": "Báo giá trị không hợp lệ",
+  "actual": "Thông báo: \"Giá trị Số ngày làm không hợp lệ (số nguyên ≤ 31)\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-33",
+  "req": "FR-07 / UC-20",
+  "name": "Xóa sản phẩm đang có trong hóa đơn",
+  "pre": "SP001 đã có hóa đơn HD001",
+  "steps": "Sản phẩm → Xóa Coca Cola → xác nhận",
+  "exp": "Bị chặn, báo đang được dùng ở Hóa đơn",
+  "actual": "Thông báo: \"Không thể xóa: đang được dùng ở mục Hóa đơn mua hàng\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-34",
+  "req": "FR-08 / UC-27",
+  "name": "Xóa khách hàng đã có hóa đơn",
+  "pre": "KH001 có hóa đơn và phản hồi",
+  "steps": "Khách hàng → Xóa KH001",
+  "exp": "Bị chặn, báo đang được dùng",
+  "actual": "Thông báo: \"Không thể xóa: đang được dùng ở mục Hóa đơn mua hàng\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-35",
+  "req": "FR-06 / UC-17",
+  "name": "Xóa loại sản phẩm đang có sản phẩm",
+  "pre": "LSP001 có sản phẩm",
+  "steps": "Loại SP → Xóa LSP001",
+  "exp": "Bị chặn, báo đang được dùng",
+  "actual": "Thông báo: \"Không thể xóa: đang được dùng ở mục Sản phẩm\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-36",
+  "req": "FR-12 / UC-28",
+  "name": "Thanh toán hóa đơn",
+  "pre": "HD002 chưa thanh toán",
+  "steps": "Thanh toán → Thêm; chọn HD002; Ghi",
+  "exp": "Tạo phiếu thanh toán, số lượng và thành tiền lấy từ hóa đơn",
+  "actual": "Phiếu TT002, thành tiền 20.000 đ",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-37",
+  "req": "FR-12 / UC-28",
+  "name": "Thanh toán trùng hóa đơn",
+  "pre": "HD002 đã thanh toán",
+  "steps": "Thanh toán HD002 lần nữa",
+  "exp": "Báo đã tồn tại, không tạo phiếu",
+  "actual": "Thông báo: \"Đã tồn tại, vui lòng nhập lại\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-38",
+  "req": "FR-04 / UC-05",
+  "name": "Sửa hóa đơn đã thanh toán",
+  "pre": "HD002 đã thanh toán",
+  "steps": "Mở sửa hóa đơn HD002",
+  "exp": "Bị khóa, báo không thể sửa/xóa",
+  "actual": "Thông báo: \"Hóa đơn đã thanh toán, không thể sửa/xóa\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-39",
+  "req": "FR-13 / UC-29",
+  "name": "Xem và in hóa đơn đã thanh toán",
+  "pre": "Có phiếu TT001",
+  "steps": "Thanh toán → Hóa đơn (TT001)",
+  "exp": "Hiện chi tiết hóa đơn kèm nút In hóa đơn",
+  "actual": "Hiện chi tiết hóa đơn HD001 và nút In hóa đơn (lệnh in trình duyệt cần kiểm tra thủ công)",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-40",
+  "req": "FR-15 / UC-31",
+  "name": "Xem doanh thu theo khoảng ngày",
+  "pre": "Có phiếu thanh toán",
+  "steps": "Doanh thu; từ 01/01/2024 đến 01/01/2030; Tìm",
+  "exp": "Hiện doanh thu theo ngày và tổng bằng tổng các phiếu",
+  "actual": "Tổng doanh thu 40.000 đ",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-41",
+  "req": "FR-15 / UC-31",
+  "name": "Doanh thu khoảng không có dữ liệu",
+  "pre": "Đăng nhập admin",
+  "steps": "Chọn khoảng 01/01/2000 đến 02/01/2000",
+  "exp": "Báo không có doanh thu",
+  "actual": "Không có doanh thu trong mốc thời gian đã chọn.",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-42",
+  "req": "FR-14 / UC-30",
+  "name": "Xuất Excel danh sách hóa đơn",
+  "pre": "Mở web trên máy có Internet (Vercel hoặc mở file)",
+  "steps": "Hóa đơn → bấm Xuất Excel",
+  "exp": "Tải về file .xlsx có đủ cột và dữ liệu",
+  "actual": "",
+  "status": "Chờ KT thủ công"
+ },
+ {
+  "id": "TC-43",
+  "req": "FR-16 / UC-32",
+  "name": "Xuất Excel doanh thu",
+  "pre": "Mở web trên máy có Internet",
+  "steps": "Doanh thu → chọn khoảng ngày → Xuất Excel",
+  "exp": "Tải về file .xlsx gồm các ngày và dòng Tổng",
+  "actual": "",
+  "status": "Chờ KT thủ công"
+ },
+ {
+  "id": "TC-44",
+  "req": "FR-17 / UC-33",
+  "name": "Chatbox hỏi sản phẩm",
+  "pre": "Đăng nhập admin",
+  "steps": "Gõ \"có sản phẩm bánh bao không?\"",
+  "exp": "Trả lời có sản phẩm kèm giá, hỏi có muốn mua",
+  "actual": "Bot: \"Có, Bánh bao giá 15.000 đ. Bạn có muốn mua không?\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-45",
+  "req": "FR-17 / UC-33",
+  "name": "Chatbox mua hàng bằng lệnh có xác nhận",
+  "pre": "Đăng nhập admin",
+  "steps": "Gõ \"mua sản phẩm bánh bao với 2\", sau đó gõ \"có\"",
+  "exp": "Bot hỏi xác nhận, sau đó tạo hóa đơn 30.000 đ",
+  "actual": "Bot: \"Xác nhận mua 2 Bánh bao = 30.000 đ? Gõ “có” để mua.\" → \"Đã mua 2 Bánh bao. Mã hóa đơn HD004, thành tiền 30.000 đ.\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-46",
+  "req": "FR-17 / UC-33",
+  "name": "Chatbox gặp lệnh không hiểu",
+  "pre": "Đăng nhập admin",
+  "steps": "Gõ \"abc xyz\"",
+  "exp": "Báo không hiểu lệnh",
+  "actual": "Bot: \"Xin lỗi, tôi không hiểu lệnh này.\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-47",
+  "req": "FR-17 / FR-02",
+  "name": "Khách dùng Chatbox mở trang không có quyền",
+  "pre": "Đăng nhập khach",
+  "steps": "Gõ \"mở doanh thu\"",
+  "exp": "Từ chối, không chuyển trang",
+  "actual": "Bot: \"Bạn không có quyền hoặc tôi không tìm thấy giao diện này.\"",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-48",
+  "req": "FR-18",
+  "name": "Quản lý thêm tài khoản",
+  "pre": "Đăng nhập admin",
+  "steps": "Tài khoản → Thêm; username \"kh02\", mật khẩu \"123456\", loại KhachHang; Ghi",
+  "exp": "Tạo tài khoản mới kèm hồ sơ khách hàng, mã tự động",
+  "actual": "Tài khoản KH008 (kh02), có hồ sơ khách hàng tương ứng",
+  "status": "Pass"
+ },
+ {
+  "id": "TC-49",
+  "req": "FR-18",
+  "name": "Quản lý thêm tài khoản trùng username",
+  "pre": "Đã có tài khoản kh02",
+  "steps": "Thêm tài khoản username \"KH02\"",
+  "exp": "Báo đã tồn tại, không thêm",
+  "actual": "Thông báo: \"Đã tồn tại, vui lòng nhập lại\"",
+  "status": "Pass"
+ }
+]

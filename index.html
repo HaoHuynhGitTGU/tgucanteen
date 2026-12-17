@@ -43,6 +43,7 @@ th{background:var(--bg);color:var(--pr)}tbody tr:nth-child(even){background:#ffb
 .dish{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
 .dish .e{font-size:40px}.dish .pr{color:var(--pr);font-weight:700}
 .m.u{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}.bb{background:linear-gradient(90deg,var(--ac),var(--g2))}
+@media print{body>*:not(#ov){display:none!important}#ov{position:static;background:none;display:block!important;padding:0}#md{max-width:none;max-height:none;box-shadow:none}#md .row{display:none}}
 </style></head><body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <div id="app"></div><div id="ov"><div id="md"></div></div><div id="toast"></div>
@@ -61,10 +62,10 @@ const toast=(t,e)=>{const x=$('#toast');x.textContent=t;x.className=e?'e':'';x.s
 const F=(k,l,ty='text',o={})=>({k,l,ty,...o});
 const K=(t,k,l)=>({src:[t,k,l]});
 const M={
-SanPham:{t:'Sản phẩm',pk:'MaSP',pre:'SP',s:'TenSP',f:[F('MaSP','Mã','ro'),F('TenSP','Tên sản phẩm'),F('MaLoaiSP','Loại','sel',K('LoaiSP','MaLoaiSP','TenLoai')),F('GiaBan','Giá bán','num',{m:1})]},
+SanPham:{t:'Sản phẩm',pk:'MaSP',pre:'SP',s:'TenSP',uq:['TenSP'],f:[F('MaSP','Mã','ro'),F('TenSP','Tên sản phẩm'),F('MaLoaiSP','Loại','sel',K('LoaiSP','MaLoaiSP','TenLoai')),F('GiaBan','Giá bán','num',{m:1,min:1})]},
 LoaiSP:{t:'Loại sản phẩm',pk:'MaLoaiSP',pre:'LSP',uq:['TenLoai'],f:[F('MaLoaiSP','Mã','ro'),F('TenLoai','Tên loại')]},
-NhanVien:{t:'Nhân viên',pk:'MaNV',pre:'NV',s:'HoTen',f:[F('MaNV','Mã','ro'),F('HoTen','Họ tên'),F('SDT','SĐT',{ml:15}),F('DiaChi','Địa chỉ')]},
-KhachHang:{t:'Khách hàng',pk:'MaKH',pre:'KH',s:'HoTen',f:[F('MaKH','Mã','ro'),F('HoTen','Họ tên'),F('SDT','SĐT',{ml:15}),F('DiaChi','Địa chỉ')]},
+NhanVien:{t:'Nhân viên',pk:'MaNV',pre:'NV',s:'HoTen',uq:['SDT'],f:[F('MaNV','Mã','ro'),F('HoTen','Họ tên'),F('SDT','SĐT','text',{ml:11,ph:1}),F('DiaChi','Địa chỉ')]},
+KhachHang:{t:'Khách hàng',pk:'MaKH',pre:'KH',s:'HoTen',uq:['SDT'],f:[F('MaKH','Mã','ro'),F('HoTen','Họ tên'),F('SDT','SĐT','text',{ml:11,ph:1}),F('DiaChi','Địa chỉ')]},
 HoaDon:{t:'Hóa đơn mua hàng',pk:'MaHD',pre:'HD',own:1,lock:r=>DB.ThanhToan.some(t=>t.MaHD==r.MaHD),
  calc:r=>{if(me.role=='KH'){r.MaKH=me.id;r.MaNV=r.MaNV||DB.NhanVien[0]?.MaNV}const p=DB.SanPham.find(x=>x.MaSP==r.MaSP);r.ThanhTien=(p?.GiaBan||0)*r.SoLuong;r.NgayLap=r.NgayLap||today()},
  f:[F('MaHD','Mã HĐ','ro'),F('MaKH','Khách hàng','sel',{...K('KhachHang','MaKH','HoTen'),adm:1}),F('MaNV','Nhân viên','sel',{...K('NhanVien','MaNV','HoTen'),adm:1}),F('MaSP','Sản phẩm','sel',K('SanPham','MaSP','TenSP')),F('SoLuong','Số lượng','num',{min:1}),F('NgayLap','Ngày lập','ro'),F('ThanhTien','Thành tiền','ro',{m:1})]},
@@ -75,8 +76,8 @@ ThanhToan:{t:'Thanh toán',pk:'MaThanhToan',pre:'TT',uq:['MaHD'],act:['Hóa đơ
  f:[F('MaThanhToan','Mã','ro'),F('MaHD','Hóa đơn','sel',K('HoaDon','MaHD','MaHD')),F('SoLuong','Số lượng','ro'),F('ThanhTien','Thành tiền','ro',{m:1}),F('NgayLapPhieu','Ngày lập phiếu','ro')]},
 BangLuong:{t:'Bảng lương',pk:'MaBLuong',pre:'BL',
  calc:r=>{const t=DB.ThoaThuanLuong.find(x=>x.MaNV==r.MaNV)||{};['LuongCoBan','Thuong','PhuCap'].forEach(k=>{if(r[k]===''||r[k]==null)r[k]=t[k]||0});r.TongLuong=r.SoNgayLam>=25?r.LuongCoBan+r.Thuong+r.PhuCap:r.LuongCoBan},
- f:[F('MaBLuong','Mã','ro'),F('MaNV','Nhân viên','sel',K('NhanVien','MaNV','HoTen')),F('LuongCoBan','Lương cơ bản','num',{m:1,opt:1}),F('SoNgayLam','Số ngày làm','num'),F('Thuong','Thưởng','num',{m:1,opt:1}),F('PhuCap','Phụ cấp','num',{m:1,opt:1}),F('TongLuong','Tổng lương','ro',{m:1})]},
-ThoaThuanLuong:{t:'Thỏa thuận lương',pk:'MaNV',noid:1,uq:['MaNV'],f:[F('MaNV','Nhân viên','sel',K('NhanVien','MaNV','HoTen')),F('LuongCoBan','Lương cơ bản','num',{m:1}),F('Thuong','Thưởng','num',{m:1}),F('PhuCap','Phụ cấp','num',{m:1})]},
+ f:[F('MaBLuong','Mã','ro'),F('MaNV','Nhân viên','sel',K('NhanVien','MaNV','HoTen')),F('LuongCoBan','Lương cơ bản','num',{m:1,opt:1}),F('SoNgayLam','Số ngày làm','num',{max:31}),F('Thuong','Thưởng','num',{m:1,opt:1}),F('PhuCap','Phụ cấp','num',{m:1,opt:1}),F('TongLuong','Tổng lương','ro',{m:1})]},
+ThoaThuanLuong:{t:'Thỏa thuận lương',pk:'MaNV',noid:1,uq:['MaNV'],f:[F('MaNV','Nhân viên','sel',K('NhanVien','MaNV','HoTen')),F('LuongCoBan','Lương cơ bản','num',{m:1,min:1}),F('Thuong','Thưởng','num',{m:1}),F('PhuCap','Phụ cấp','num',{m:1})]},
 NGUOIDUNG:{t:'Tài khoản',pk:'idnguoidung',uq:['username'],
  calc:(r,nw)=>{if(nw){const p=r.loainguoidung=='QuanLy'?'QL':'KH';r.idnguoidung=nid('NGUOIDUNG','idnguoidung',p);if(p=='KH')DB.KhachHang.push({MaKH:r.idnguoidung,HoTen:r.hoten||r.username,SDT:'',DiaChi:''})}delete r.hoten},
  f:[F('idnguoidung','ID','ro'),F('username','Username','text',{ml:20}),F('matkhau','Mật khẩu','text',{ml:20}),F('loainguoidung','Loại','sel',{opts:['KhachHang','QuanLy']})]}};
@@ -109,20 +110,21 @@ if(!nw&&m.lock&&m.lock(r))return toast('Hóa đơn đã thanh toán, không th�
 modal(`<h3>${nw?'Thêm':'Sửa'} ${m.t.toLowerCase()}</h3>${vis(m).map(f=>fld(f,r,nw,m)).join('')}<div class="row"><button class="btn p" onclick="saveRec('${n}',${nw?'null':`'${esc(id)}'`})">Ghi</button><button class="btn" onclick="closeM()">Hủy</button></div>`)}
 function saveRec(n,id){const m=M[n],nw=id==null,old=nw?null:DB[n].find(x=>x[m.pk]==id),r=old?{...old}:{};
 for(const f of vis(m)){if(f.ty=='ro')continue;const e=$('#f_'+f.k);let v=e.value.trim();
-if(f.ty=='num'){if(v===''&&f.opt){r[f.k]='';continue}v=+v;if(isNaN(v)||v<(f.min??0)||(f.min&&v<f.min))return toast('Giá trị '+f.l+' không hợp lệ',1)}
-else if(v==='')return toast('Vui lòng nhập '+f.l,1);r[f.k]=v}
+if(f.ty=='num'){if(v===''&&f.opt){r[f.k]='';continue}v=+v;if(!Number.isInteger(v)||v<(f.min??0)||v>(f.max??1e12))return toast('Giá trị '+f.l+' không hợp lệ (số nguyên'+(f.min?' ≥ '+f.min:'')+(f.max?' ≤ '+f.max:'')+')',1)}
+else if(v==='')return toast('Vui lòng nhập '+f.l,1);else if(f.ph&&!/^0\d{9,10}$/.test(v))return toast('SĐT không hợp lệ (10-11 chữ số, bắt đầu bằng 0)',1);r[f.k]=v}
 if(nw&&!m.noid)r[m.pk]=nid(n,m.pk,m.pre);
-for(const k of m.uq||[])if(DB[n].some(x=>x!==old&&norm(x[k])==norm(r[k])))return toast('Đã tồn tại, vui lòng nhập lại',1);
+for(const k of m.uq||[])if(r[k]!==''&&DB[n].some(x=>x!==old&&norm(x[k])==norm(r[k])))return toast('Đã tồn tại, vui lòng nhập lại',1);
 if(m.calc)m.calc(r,nw);
 if(nw)DB[n].push(r);else Object.assign(old,r);
 save();closeM();toast(nw?'Thêm thành công':'Sửa thành công');show()}
 function del(n,id){const m=M[n],r=DB[n].find(x=>x[m.pk]==id);
 if(m.lock&&m.lock(r))return toast('Hóa đơn đã thanh toán, không thể sửa/xóa',1);
 if(n=='NGUOIDUNG'&&id==me.id)return toast('Không thể xóa tài khoản đang đăng nhập',1);
+{const RF={SanPham:[['HoaDon','MaSP']],KhachHang:[['HoaDon','MaKH'],['PhanHoi','MaKH']],NhanVien:[['HoaDon','MaNV'],['BangLuong','MaNV'],['ThoaThuanLuong','MaNV']],LoaiSP:[['SanPham','MaLoaiSP']]},u=(RF[n]||[]).find(([t,k])=>DB[t].some(x=>x[k]==id));if(u)return toast('Không thể xóa: đang được dùng ở mục '+M[u[0]].t,1)}
 modal(`<h3>Xác nhận xóa</h3><p>Bạn chắc chắn muốn xóa ${esc(id)}?</p><div class="row"><button class="btn d" onclick="doDel('${n}','${esc(id)}')">Xóa</button><button class="btn" onclick="closeM()">Không</button></div>`)}
 function doDel(n,id){const m=M[n];DB[n]=DB[n].filter(x=>x[m.pk]!=id);save();closeM();toast('Xóa thành công');show()}
 function inv(id){const t=DB.ThanhToan.find(x=>x.MaThanhToan==id),h=DB.HoaDon.find(x=>x.MaHD==t.MaHD),p=DB.SanPham.find(x=>x.MaSP==h.MaSP)||{},k=DB.KhachHang.find(x=>x.MaKH==h.MaKH)||{},e=DB.NhanVien.find(x=>x.MaNV==h.MaNV)||{};
-modal(`<h3>Hóa đơn ${esc(h.MaHD)}</h3><p>Phiếu: ${t.MaThanhToan} · ${t.NgayLapPhieu}<br>Khách: ${esc(k.HoTen)}<br>Nhân viên: ${esc(e.HoTen)}</p><table><tr><td>${esc(p.TenSP)}</td><td>${h.SoLuong} × ${money(p.GiaBan)}</td></tr><tr><th>Tổng</th><th>${money(t.ThanhTien)}</th></tr></table><div class="row"><button class="btn" onclick="closeM()">Đóng</button></div>`)}
+modal(`<h3>Hóa đơn ${esc(h.MaHD)}</h3><p>Phiếu: ${t.MaThanhToan} · ${t.NgayLapPhieu}<br>Khách: ${esc(k.HoTen)}<br>Nhân viên: ${esc(e.HoTen)}</p><table><tr><td>${esc(p.TenSP)}</td><td>${h.SoLuong} × ${money(p.GiaBan)}</td></tr><tr><th>Tổng</th><th>${money(t.ThanhTien)}</th></tr></table><div class="row"><button class="btn p" onclick="window.print()">🖨️ In hóa đơn</button><button class="btn" onclick="closeM()">Đóng</button></div>`)}
 function revH(){$('#main').innerHTML=`<div class="card"><div class="bar"><h2>📊 Doanh thu</h2><input type="date" id="d1" value="2024-01-01"><input type="date" id="d2" value="${today()}"><button class="btn p" onclick="calcRev()">Tìm</button><button class="btn" onclick="xlRev()">📥 Xuất Excel</button><button class="btn" onclick="csv()">Sao chép CSV</button></div><div id="rv"></div></div>`;calcRev()}
 let lastCSV='';
 function calcRev(){const a=$('#d1').value,b=$('#d2').value,by={};let tot=0;
@@ -150,10 +152,10 @@ return 'Xin lỗi, tôi không hiểu lệnh này.'}
 function chatH(){$('#main').innerHTML=`<div class="card"><h2 style="margin-top:0">🤖 Chatbox AI</h2><div id="msgs"></div><div class="bar"><input id="ci" style="flex:1;min-width:0" placeholder="Nhập lệnh..." onkeydown="if(event.key=='Enter')send()"><button class="btn p" onclick="send()">Gửi</button></div></div>`;drawMsgs()}
 const drawMsgs=()=>{const e=$('#msgs');e.innerHTML=msgs.map(x=>`<div class="m ${x.b?'b':'u'}">${esc(x.t)}</div>`).join('');e.scrollTop=1e9};
 function send(){const i=$('#ci'),t=i.value.trim();if(!t)return;msgs.push({t});const r=ask(t);msgs.push({b:1,t:r});if(view=='chat')drawMsgs();i.value=''}
-function loginH(reg){$('#app').innerHTML=`<div class="card login"><div class="hero"><div class="em">🍜🍔🥤🍰</div><h2>Căn tin ĐH Tiền Giang</h2><p>${reg?'Tạo tài khoản để gọi món':'Chào mừng bạn! Đăng nhập để gọi món'}</p></div>${reg?'<label>Họ tên</label><input id="lh" maxlength="100">':''}<label>Username</label><input id="lu" maxlength="20"><label>Mật khẩu</label><input id="lp" type="password" maxlength="20" onkeydown="if(event.key=='Enter')${reg?'doReg()':'doLogin()'}"><div class="row"><button class="btn p" onclick="${reg?'doReg()':'doLogin()'}">${reg?'Đăng ký':'Đăng nhập'}</button><button class="btn" onclick="loginH(${!reg})">${reg?'Quay lại':'Đăng ký mới'}</button></div>${reg?'':'<div class="hint"><b>Tài khoản dùng thử</b><br>Khách hàng: khach / Khach@123<br>Quản lý (admin): admin / Admin@123</div>'}</div>`}
-function doLogin(){const u=DB.NGUOIDUNG.find(x=>x.username==$('#lu').value.trim()&&x.matkhau==$('#lp').value);if(!u)return toast('Sai tài khoản hoặc mật khẩu',1);
+function loginH(reg){$('#app').innerHTML=`<div class="card login"><div class="hero"><div class="em">🍜🍔🥤🍰</div><h2>Căn tin ĐH Tiền Giang</h2><p>${reg?'Tạo tài khoản để gọi món':'Chào mừng bạn! Đăng nhập để gọi món'}</p></div>${reg?'<label>Họ tên</label><input id="lh" maxlength="100">':''}<label>Username</label><input id="lu" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false"><label>Mật khẩu</label><input id="lp" type="password" maxlength="20" onkeydown="if(event.key=='Enter')${reg?'doReg()':'doLogin()'}"><div class="row"><button class="btn p" onclick="${reg?'doReg()':'doLogin()'}">${reg?'Đăng ký':'Đăng nhập'}</button><button class="btn" onclick="loginH(${!reg})">${reg?'Quay lại':'Đăng ký mới'}</button></div>${reg?'':'<div class="hint"><b>Tài khoản dùng thử</b><br>Khách hàng: khach / Khach@123<br>Quản lý (admin): admin / Admin@123</div>'}</div>`}
+function doLogin(){const u=DB.NGUOIDUNG.find(x=>x.username.toLowerCase()==$('#lu').value.trim().toLowerCase()&&x.matkhau==$('#lp').value);if(!u)return toast('Sai tài khoản hoặc mật khẩu',1);
 me={id:u.idnguoidung,name:u.username,role:u.loainguoidung=='QuanLy'?'QL':'KH'};shell();go(MENU[me.role][0][0])}
-function doReg(){const u=$('#lu').value.trim(),p=$('#lp').value;if(!u||!p)return toast('Nhập đủ username và mật khẩu',1);if(DB.NGUOIDUNG.some(x=>x.username==u))return toast('Username đã tồn tại',1);
+function doReg(){const u=$('#lu').value.trim(),p=$('#lp').value;if(!u||!p)return toast('Nhập đủ username và mật khẩu',1);if(DB.NGUOIDUNG.some(x=>x.username.toLowerCase()==u.toLowerCase()))return toast('Username đã tồn tại',1);
 const r={username:u,matkhau:p,loainguoidung:'KhachHang',hoten:$('#lh').value.trim()};M.NGUOIDUNG.calc(r,1);DB.NGUOIDUNG.push(r);save();toast('Đăng ký thành công, hãy đăng nhập');loginH()}
 function shell(){$('#app').innerHTML=`<header><b>🍜 Căn tin ĐH Tiền Giang</b><span>${esc(me.name)} · ${me.role=='QL'?'Quản lý':'Khách hàng'}</span>${me.role=='QL'?'<button class="btn s" onclick="resetDb()">Đặt lại dữ liệu mẫu</button>':''}<button class="btn s" onclick="me=null;loginH()">Đăng xuất</button></header><div id="nav"></div><main id="main"></main>`}
 function resetDb(){modal(`<h3>Đặt lại dữ liệu mẫu?</h3><p>Toàn bộ dữ liệu hiện tại sẽ bị thay bằng dữ liệu ban đầu.</p><div class="row"><button class="btn d" onclick="DB=seed();save();closeM();toast('Đã đặt lại');show()">Đặt lại</button><button class="btn" onclick="closeM()">Hủy</button></div>`)}

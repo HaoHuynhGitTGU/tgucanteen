@@ -1,0 +1,8 @@
+{
+  "name": "quanlycantin-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kiểm thử tự động cho web quản lý căn tin",
+  "scripts": { "test": "node run-tests.js" },
+  "devDependencies": { "jsdom": "^31.0.0" }
+}
